@@ -1462,9 +1462,11 @@ main {
     margin-top: 2rem;
 }
 
+/* cards on the stone-coloured sections (Pastoral Care, Community Life) have no box of their own:
+   the words sit straight on the section, like the cards on the white sections */
 .section--stone .proj-card,
 .section--stone .proj-card .card-body {
-    background-color: var(--paper);
+    background-color: transparent;
 }
 
 @media (max-width: 860px) {

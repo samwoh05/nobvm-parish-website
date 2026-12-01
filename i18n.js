@@ -151,8 +151,6 @@ const I18N = {
   "Liturgy": {"zh": "礼仪", "ta": "திருவழிபாடு"},
   "Prayer": {"zh": "祈祷", "ta": "இறைவேண்டல்"},
   "Get Involved →": {"zh": "加入我们 →", "ta": "இணைந்திடுங்கள் →"},
-  "Contact the Parish Office": {"zh": "联系堂区办公室", "ta": "பங்கு அலுவலகத்தைத் தொடர்பு கொள்ளுங்கள்"},
-  "Contact the Pastoral Office": {"zh": "联系牧灵办公室", "ta": "மேய்ப்புப் பணி அலுவலகத்தைத் தொடர்பு கொள்ளுங்கள்"},
   "Interested in joining a ministry? Reach out to us and we'll connect you with the right team.": {"zh": "有兴趣加入事工吗？请联系我们，我们会为您联系合适的小组。", "ta": "ஒரு பணிக்குழுவில் இணைய ஆர்வமா? எங்களைத் தொடர்பு கொள்ளுங்கள்; உங்களுக்கு ஏற்ற குழுவுடன் இணைத்து வைப்போம்."},
   "Altar Servers": {"zh": "辅祭", "ta": "பீடப் பணியாளர்கள்"},
   "Altar servers assist the priest during Mass and other liturgical celebrations, serving at the altar with reverence and devotion.": {"zh": "辅祭在弥撒及其他礼仪庆典中协助神父，怀着敬畏与虔诚在祭台前服务。", "ta": "பீடப் பணியாளர்கள் திருப்பலியிலும் பிற திருவழிபாட்டுக் கொண்டாட்டங்களிலும் குருவுக்கு உதவி, பக்தியோடும் மரியாதையோடும் பீடத்தில் பணியாற்றுகிறார்கள்."},

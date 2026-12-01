@@ -615,7 +615,7 @@ const LITURGY_MINISTRIES = [
   },
   {
     title: 'Extraordinary Ministers of Holy Communion',
-    image: 'image/church_3.png',
+    image: 'image/church_altar.jpg',
     description: 'EMHCs assist in the distribution of Holy Communion during Mass and may also bring the Eucharist to the homebound and hospitalised.',
     contact: CONTACT_SECRETARIAT
   },
@@ -633,7 +633,7 @@ const LITURGY_MINISTRIES = [
   },
   {
     title: 'Decor Team',
-    image: 'image/church_3.png',
+    image: 'image/church_altar.jpg',
     description: 'The Decor Team beautifies the church for liturgical seasons and special occasions, creating an environment that reflects the sacred.',
     contact: CONTACT_SECRETARIAT
   },
@@ -691,8 +691,8 @@ const PASTORAL_MINISTRIES = [
     image: 'image/ssvp-ministry.jpg',
     description: 'The SSVP serves those in need through direct, person-to-person charitable works, living out the Gospel call to love our neighbour.',
     details: [
-      { label: 'Website:', text: 'ssvpsingapore.org/nativity', href: 'https://ssvpsingapore.org/nativity/' },
-      { label: 'Email:', text: 'nativity@ssvpsingapore.org', href: 'mailto:nativity@ssvpsingapore.org' },
+      { type: 'website', text: 'ssvpsingapore.org/nativity', href: 'https://ssvpsingapore.org/nativity/' },
+      { type: 'email', text: 'nativity@ssvpsingapore.org', href: 'mailto:nativity@ssvpsingapore.org' },
     ],
     contact: CONTACT_PASTORAL
   },
@@ -728,7 +728,7 @@ const COMMUNITY_MINISTRIES = [
     },
   { title: 'Neocatechumenal Way', image: 'image/Neocatechumenal Way.jpeg', description: 'The Neocatechumenal Way is a post-baptismal catechetical journey that helps Catholics rediscover and live their baptismal faith more deeply.', contact: CONTACT_SECRETARIAT },
   { title: 'Neighbourhood Christian Community (NCC)', image: 'image/church_1.jpg', description: 'NCCs are small faith communities that gather in homes and neighbourhoods, building relationships and supporting one another in daily Christian living.', contact: CONTACT_SECRETARIAT },
-  { title: 'Chinese & Teochew Group', image: 'image/church_3.png', description: '华语及潮州堂区团体定期举办活动，凝聚华语堂区成员，在信仰与文化中共融。', contact: CONTACT_SECRETARIAT },
+  { title: 'Chinese & Teochew Group', image: 'image/church_altar.jpg', description: '华语及潮州堂区团体定期举办活动，凝聚华语堂区成员，在信仰与文化中共融。', contact: CONTACT_SECRETARIAT },
   {
     title: "Young Adult's Community",
     image: "image/Young Adult's Community.jpg",
@@ -740,7 +740,7 @@ const COMMUNITY_MINISTRIES = [
     image: 'image/Emmaus Walk.jpeg',
     description: 'Emmaus Walk is a community that journeys together in faith, sharing Scripture and life as the disciples did on the road to Emmaus.',
     details: [
-      { label: 'Meets:', text: 'Saturdays, 9:30AM to 11AM' },
+      { type: 'meets', text: 'Saturdays, 9:30AM to 11AM' },
     ],
     contact: CONTACT_SECRETARIAT
   },
@@ -754,16 +754,39 @@ const MINISTRY_GROUPS = {
   community: COMMUNITY_MINISTRIES,
 };
 
-// optional "details": extra lines under the description, e.g. a meeting time, website or email.
-// Each is { label, text } or, to make it a link, { label, text, href }.
+// optional "details": extra lines under the description, each shown with a small icon:
+//   { type: 'website', text: 'example.org/page', href: 'https://example.org/page/' }
+//   { type: 'email',   text: 'name@example.org', href: 'mailto:name@example.org' }
+//   { type: 'meets',   text: 'Saturdays, 9:30AM to 11AM' }
+// "href" makes the line a link. The label is read out by screen readers in place of the icon
+// (and is translated in i18n.js). Icons use the same line style as the footer's social buttons.
+const DETAIL_TYPES = {
+  website: {
+    label: 'Website:',
+    icon: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/>'
+  },
+  email: {
+    label: 'Email:',
+    icon: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.75 7.5-5.75"/>'
+  },
+  meets: {
+    label: 'Meets:',
+    icon: '<circle cx="7" cy="8.25" r="2.75"/><path d="M2.75 19.5c0-3.1 1.9-5.5 4.25-5.5s4.25 2.4 4.25 5.5z"/><circle cx="17" cy="8.25" r="2.75"/><path d="M12.75 19.5c0-3.1 1.9-5.5 4.25-5.5s4.25 2.4 4.25 5.5z"/>'
+  },
+};
+
 function buildDetails(details) {
   if (!details || !details.length) return '';
   const rows = details.map(d => {
+    const type = DETAIL_TYPES[d.type] || { label: d.label || '', icon: '' };
     const external = /^https?:/.test(d.href || '');
     const value = d.href
       ? `<a href="${d.href}"${external ? ' target="_blank" rel="noopener"' : ''}>${d.text}</a>`
       : d.text;
-    return `<div><dt>${d.label}</dt><dd>${value}</dd></div>`;
+    const icon = type.icon
+      ? `<svg class="card-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${type.icon}</svg>`
+      : '';
+    return `<div><dt>${icon}<span class="sr-only">${type.label}</span></dt><dd>${value}</dd></div>`;
   });
   return `<dl class="card-details">${rows.join('')}</dl>`;
 }

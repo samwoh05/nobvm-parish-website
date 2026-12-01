@@ -2530,6 +2530,47 @@ blockquote+.quote-media {
     line-height: 1.6;
 }
 
+/* optional lines under a ministry's description (meeting time, website, email): label, then the value beside it,
+   or on the next line when the two don't fit side by side (so a web address or email is never split mid-word) */
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    margin: 0 0 .5rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+}
+
+.card-details div {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .6rem;
+}
+
+.card-details dt {
+    min-width: 4.6em;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.card-details dd {
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.card-details a {
+    color: var(--marian);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+    transition: text-decoration-thickness .2s var(--ease);
+}
+
+.card-details a:hover {
+    text-decoration-thickness: 2px;
+}
+
 .card-link {
     align-self: flex-start;
     display: inline-flex;

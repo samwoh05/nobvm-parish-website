@@ -607,6 +607,13 @@ const LITURGY_MINISTRIES = [
     contact: CONTACT_SECRETARIAT
   },
   {
+    title: 'Seraphim Choir',
+    // the choir's square logo set on a landscape card of the same blue (original: image/Seraphim Choir.jpg)
+    image: 'image/seraphim-choir-card.jpg',
+    description: 'The Seraphim Choir leads the congregation in worship through sacred music, enriching the liturgical experience at Mass.',
+    contact: CONTACT_SECRETARIAT
+  },
+  {
     title: 'Extraordinary Ministers of Holy Communion',
     image: 'image/church_3.png',
     description: 'EMHCs assist in the distribution of Holy Communion during Mass and may also bring the Eucharist to the homebound and hospitalised.',
@@ -666,12 +673,6 @@ const PRAYER_MINISTRIES = [
 ];
 
 const PASTORAL_MINISTRIES = [
-  {
-    title: 'Funeral Ministry',
-    image: 'image/church_2.jpg',
-    description: 'The Funeral Ministry accompanies families through the loss of a loved one, providing pastoral support and assistance with funeral rites.',
-    contact: CONTACT_PASTORAL
-  },
   {// completed no updated contact
     title: 'St Elizabeth Ann Seton Bereavement Ministry',
     image: 'image/St Elizabeth Ann Seton Bereavement Ministry.jpg',
@@ -686,8 +687,13 @@ const PASTORAL_MINISTRIES = [
   },
   {
     title: 'Society of St Vincent de Paul (SSVP)',
-    image: 'image/church_3.png',
+    // web-sized copy of image/SSVP Ministry.jpeg (the original is 2.7 MB)
+    image: 'image/ssvp-ministry.jpg',
     description: 'The SSVP serves those in need through direct, person-to-person charitable works, living out the Gospel call to love our neighbour.',
+    details: [
+      { label: 'Website:', text: 'ssvpsingapore.org/nativity', href: 'https://ssvpsingapore.org/nativity/' },
+      { label: 'Email:', text: 'nativity@ssvpsingapore.org', href: 'mailto:nativity@ssvpsingapore.org' },
+    ],
     contact: CONTACT_PASTORAL
   },
   {//updated photos only no description
@@ -699,7 +705,7 @@ const PASTORAL_MINISTRIES = [
 ];
 
 const FAITH_MINISTRIES = [
-  { title: 'Catechesis', image: 'image/cat_class.jpeg', description: 'Catechesis provides faith formation for children and youth, guiding them through the teachings of the Church on their journey of discipleship.', contact: CONTACT_SECRETARIAT },
+  { title: 'Catechesis', image: 'image/Catechism.jpeg', description: 'Catechesis provides faith formation for children and youth, guiding them through the teachings of the Church on their journey of discipleship.', contact: CONTACT_SECRETARIAT },
   { title: 'RCIA (English)', 
     image: 'image/RCIA English Picture 1.jpg', 
     description: 'RCIA is a journey together in faith for adults who wish to discover more about God and the Catholic faith, and for those considering becoming Catholic. Through Scripture, prayer, sharing and fellowship, we journey together to know Jesus Christ more deeply and experience the love of God in our lives.', 
@@ -723,6 +729,21 @@ const COMMUNITY_MINISTRIES = [
   { title: 'Neocatechumenal Way', image: 'image/Neocatechumenal Way.jpeg', description: 'The Neocatechumenal Way is a post-baptismal catechetical journey that helps Catholics rediscover and live their baptismal faith more deeply.', contact: CONTACT_SECRETARIAT },
   { title: 'Neighbourhood Christian Community (NCC)', image: 'image/church_1.jpg', description: 'NCCs are small faith communities that gather in homes and neighbourhoods, building relationships and supporting one another in daily Christian living.', contact: CONTACT_SECRETARIAT },
   { title: 'Chinese & Teochew Group', image: 'image/church_3.png', description: '华语及潮州堂区团体定期举办活动，凝聚华语堂区成员，在信仰与文化中共融。', contact: CONTACT_SECRETARIAT },
+  {
+    title: "Young Adult's Community",
+    image: "image/Young Adult's Community.jpg",
+    description: "The Young Adult's Community brings young adults together to grow in faith and friendship through prayer, sharing and fellowship.",
+    contact: CONTACT_SECRETARIAT
+  },
+  {
+    title: 'Emmaus Walk',
+    image: 'image/Emmaus Walk.jpeg',
+    description: 'Emmaus Walk is a community that journeys together in faith, sharing Scripture and life as the disciples did on the road to Emmaus.',
+    details: [
+      { label: 'Meets:', text: 'Saturdays, 9:30AM to 11AM' },
+    ],
+    contact: CONTACT_SECRETARIAT
+  },
 ];
 
 const MINISTRY_GROUPS = {
@@ -733,6 +754,20 @@ const MINISTRY_GROUPS = {
   community: COMMUNITY_MINISTRIES,
 };
 
+// optional "details": extra lines under the description, e.g. a meeting time, website or email.
+// Each is { label, text } or, to make it a link, { label, text, href }.
+function buildDetails(details) {
+  if (!details || !details.length) return '';
+  const rows = details.map(d => {
+    const external = /^https?:/.test(d.href || '');
+    const value = d.href
+      ? `<a href="${d.href}"${external ? ' target="_blank" rel="noopener"' : ''}>${d.text}</a>`
+      : d.text;
+    return `<div><dt>${d.label}</dt><dd>${value}</dd></div>`;
+  });
+  return `<dl class="card-details">${rows.join('')}</dl>`;
+}
+
 function buildCard(item) {
   const card = document.createElement('article');
   card.className = 'proj-card';
@@ -742,6 +777,7 @@ function buildCard(item) {
     <div class="card-body">
       <h3 class="card-title">${item.title}</h3>
       <p class="card-desc">${item.description}</p>
+      ${buildDetails(item.details)}
       <a class="card-link" href="${item.contact}">Get Involved →</a>
     </div>
   `;

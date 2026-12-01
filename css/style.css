@@ -688,15 +688,42 @@ main {
     color: var(--muted);
 }
 
-/* map: the right-hand column, as tall as the row beside it */
+/* the right-hand column, as tall as the row beside it: the map fills it, with the church's address underneath */
+.footer-where {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    align-self: stretch;
+    min-width: 0;
+}
+
 .footer-map {
     position: relative;
-    align-self: stretch;
+    flex: 1 1 auto;
     min-height: 15rem;
     overflow: hidden;
     border-radius: var(--radius-lg);
     background-color: var(--line);
     isolation: isolate;
+}
+
+/* the address, with a map pin in the same line style as the site's other small icons */
+.footer-address {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    font-style: normal;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.footer-address-icon {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: .12em;
+    color: var(--marian);
 }
 
 /* the map image is centred on the church, so cropping to any shape keeps it in the middle */
@@ -893,8 +920,13 @@ main {
     }
 
     .footer-map {
+        flex: none;
         min-height: 0;
         height: 210px;
+    }
+
+    .footer-address {
+        font-size: 1.0625rem;
     }
 
     .footer-logo img {

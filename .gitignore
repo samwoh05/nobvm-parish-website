@@ -399,3 +399,10 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Mac Finder folder settings
+.DS_Store
+
+# Local-only folders in the working copy: the original site backup and Claude Code settings
+.backup-original/
+.claude/

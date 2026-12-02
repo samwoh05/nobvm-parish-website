@@ -569,6 +569,8 @@ main {
     padding-top: clamp(3rem, 2rem + 4vw, 5rem);
     background-color: var(--stone);
     border-top: 1px solid var(--line);
+    /* everything in the footer is centred */
+    text-align: center;
 }
 
 .footer-grid {
@@ -586,6 +588,7 @@ main {
 .footer-logo {
     display: block;
     width: fit-content;
+    margin-inline: auto;
     transition: transform .4s var(--ease);
 }
 
@@ -635,6 +638,7 @@ main {
 
 .social {
     display: flex;
+    justify-content: center;
     gap: .75rem;
     margin-top: 1.25rem;
 }
@@ -679,13 +683,45 @@ main {
     padding-bottom: 2rem;
 }
 
-.footer-bottom p {
-    padding-top: 1.5rem;
-    /* room for the back-to-top button, so it never sits on the words */
-    padding-right: 4rem;
+/* under the divider line: the privacy policy link, then the copyright line, centred;
+   the side padding keeps the words clear of the back-to-top button */
+.footer-legal {
+    padding: 1.5rem 4.25rem 0;
     border-top: 1px solid #CFC6B6;
+}
+
+.footer-legal p {
     font-size: 1rem;
     color: var(--muted);
+}
+
+.footer-legal .footer-pdpa {
+    margin-bottom: .6rem;
+    font-size: 1.0625rem;
+}
+
+.footer-pdpa a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+    color: var(--marian);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--marian) 35%, transparent);
+    text-underline-offset: .22em;
+    transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
+}
+
+.footer-pdpa a:hover {
+    color: var(--marian-deep);
+    text-decoration-color: currentColor;
+}
+
+.footer-pdpa-icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
 }
 
 /* the right-hand column, as tall as the row beside it: the map fills it, with the church's address underneath */
@@ -710,6 +746,7 @@ main {
 /* the address, with a map pin in the same line style as the site's other small icons */
 .footer-address {
     display: flex;
+    justify-content: center;
     align-items: flex-start;
     gap: .5rem;
     font-style: normal;
@@ -933,14 +970,23 @@ main {
         height: 150px;
     }
 
+    /* the back-to-top button rests in the space under the words */
     .footer-bottom {
-        padding-bottom: 1.5rem;
+        padding-bottom: 5.25rem;
     }
 
-    .footer-bottom p {
-        padding-top: 1.1rem;
+    .footer-legal {
+        padding: 1.1rem 0 0;
+    }
+
+    .footer-legal p {
         font-size: .8125rem;
         line-height: 1.55;
+    }
+
+    .footer-legal .footer-pdpa {
+        margin-bottom: .45rem;
+        font-size: .9375rem;
     }
 }
 

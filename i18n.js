@@ -22,6 +22,7 @@ const I18N = {
   "Phone no.:": {"zh": "电话：", "ta": "தொலைபேசி:"},
   "Phone:": {"zh": "电话：", "ta": "தொலைபேசி:"},
   "Address:": {"zh": "地址：", "ta": "முகவரி:"},
+  "Personal Data Protection Act": {"zh": "个人资料保护法令", "ta": "தனிநபர் தரவுப் பாதுகாப்புச் சட்டம்"},
   "© 2026 Church of the Nativity of the Blessed Virgin Mary. All rights reserved. Website designed and developed by Samuel Yee.": {"zh": "© 2026 圣母圣诞堂 版权所有。网站由 Samuel Yee 设计与开发。", "ta": "© 2026 Church of the Nativity of the Blessed Virgin Mary. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. இணையதள வடிவமைப்பும் உருவாக்கமும்: Samuel Yee."},
   "Nativity Church": {"zh": "圣母圣诞堂", "ta": "நேட்டிவிட்டி ஆலயம்"},
   "Page not found · Nativity Church": {"zh": "找不到页面 · 圣母圣诞堂", "ta": "பக்கம் கிடைக்கவில்லை · நேட்டிவிட்டி ஆலயம்"},

@@ -639,7 +639,8 @@ const LITURGY_MINISTRIES = [
   },
   {
     title: 'AV Team',
-    image: 'image/church_2.jpg',
+    // the team's square logo set on a landscape card, its blue background carried to the sides (original: image/AV Team.jpg)
+    image: 'image/av-team-card.jpg',
     description: 'The AV Team manages audio and visual systems during Masses and parish events, ensuring clear communication for all.',
     contact: CONTACT_SECRETARIAT
   },

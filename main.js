@@ -614,6 +614,14 @@ const LITURGY_MINISTRIES = [
     contact: CONTACT_SECRETARIAT
   },
   {
+    title: 'Salve Regina Choir',
+    // the group photo at full width on a landscape card, with a little ceiling added above it
+    // so nobody at the edges is cut off (original: image/Salve Regina choir.jpeg)
+    image: 'image/salve-regina-choir-card.jpg',
+    description: 'The Salve Regina Choir leads the congregation in worship through sacred music, enriching the liturgical experience at Mass.',
+    contact: CONTACT_SECRETARIAT
+  },
+  {
     title: 'Extraordinary Ministers of Holy Communion',
     image: 'image/church_altar.jpg',
     description: 'EMHCs assist in the distribution of Holy Communion during Mass and may also bring the Eucharist to the homebound and hospitalised.',

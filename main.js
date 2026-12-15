@@ -741,7 +741,7 @@ const COMMUNITY_MINISTRIES = [
     image: 'image/Emmaus Walk.jpeg',
     description: 'Emmaus Walk is a community that journeys together in faith, sharing Scripture and life as the disciples did on the road to Emmaus.',
     details: [
-      { type: 'meets', text: 'Saturdays, 9:30AM to 11AM' },
+      { type: 'meets', text: 'Saturdays, 9:30\u00a0AM to 11\u00a0AM' },
     ],
     contact: CONTACT_SECRETARIAT
   },
@@ -758,7 +758,7 @@ const MINISTRY_GROUPS = {
 // optional "details": extra lines under the description, each shown with a small icon:
 //   { type: 'website', text: 'example.org/page', href: 'https://example.org/page/' }
 //   { type: 'email',   text: 'name@example.org', href: 'mailto:name@example.org' }
-//   { type: 'meets',   text: 'Saturdays, 9:30AM to 11AM' }
+//   { type: 'meets',   text: 'Saturdays, 9:30\u00a0AM to 11\u00a0AM' }
 // "href" makes the line a link. The label is read out by screen readers in place of the icon
 // (and is translated in i18n.js). Icons use the same line style as the footer's social buttons.
 const DETAIL_TYPES = {

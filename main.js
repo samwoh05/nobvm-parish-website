@@ -641,7 +641,8 @@ const LITURGY_MINISTRIES = [
   },
   {
     title: 'Decor Team',
-    image: 'image/church_altar.jpg',
+    // the team's group photo, framed as a landscape around the three volunteers and their arrangements (original: image/Decor Team.jpeg)
+    image: 'image/decor-team-card.jpg',
     description: 'The Decor Team beautifies the church for liturgical seasons and special occasions, creating an environment that reflects the sacred.',
     contact: CONTACT_SECRETARIAT
   },

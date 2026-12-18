@@ -691,7 +691,7 @@ const PASTORAL_MINISTRIES = [
   },
   {
     title: 'Ministry for the Sick',
-    image: 'image/anointing-of-the-sick.jpg',
+    image: 'image/anointing-of-the-sick-painting.jpg',   // same painting as the Sacraments page (original: image/Anoiting of the Sick.jpg)
     description: 'This ministry brings the presence of Christ to those who are ill, visiting the sick and homebound and offering prayer and comfort.',
     contact: CONTACT_PASTORAL
   },

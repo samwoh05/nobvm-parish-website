@@ -1058,6 +1058,10 @@ main {
 
     /* phones and tablets: edge to edge under the title, down to the hero's bottom line */
     .page-hero-media {
+        /* a set width: Safari (iPhone, iPad) sizes a photo box from its shape only once it knows the width,
+           and without one these boxes, which have no content of their own, shrank to a thumbnail */
+        width: calc(100% + 2 * var(--gutter));
+        align-self: start;
         min-height: 0;
         aspect-ratio: 16 / 10;
         margin: 0 calc(-1 * var(--gutter)) calc(-1 * var(--hero-pad));
@@ -1165,6 +1169,10 @@ main {
     }
 
     .notfound .hero-media {
+        /* a set width: Safari (iPhone, iPad) sizes a photo box from its shape only once it knows the width,
+           and without one these boxes, which have no content of their own, shrank to a thumbnail */
+        width: calc(100% + 2 * var(--gutter));
+        align-self: start;
         min-height: 0;
         aspect-ratio: 16 / 10;
         margin: 0 calc(-1 * var(--gutter)) calc(-1 * var(--pad-bottom));
@@ -1440,6 +1448,10 @@ main {
 
     .bleed-media,
     .bleed--hero .bleed-media {
+        /* a set width: Safari (iPhone, iPad) sizes a photo box from its shape only once it knows the width,
+           and without one these boxes, which have no content of their own, shrank to a thumbnail */
+        width: 100%;
+        align-self: start;
         min-height: 0;
         aspect-ratio: 16 / 10;
     }
@@ -2266,6 +2278,10 @@ blockquote+.quote-media {
     .quote-media:first-child,
     blockquote+.quote-media {
         order: -1;
+        /* a set width: Safari (iPhone, iPad) sizes a photo box from its shape only once it knows the width,
+           and without one these boxes, which have no content of their own, shrank to a thumbnail */
+        width: calc(100% + 2 * var(--gutter));
+        align-self: start;
         min-height: 0;
         aspect-ratio: 16 / 9;
         margin: calc(-1 * var(--section-y)) calc(-1 * var(--gutter)) 0;

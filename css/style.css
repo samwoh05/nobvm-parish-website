@@ -2605,6 +2605,11 @@ blockquote+.quote-media {
     background-color: #2E2620;
 }
 
+/* a ministry with no photo yet: a plain box that shows on both the white and the stone-coloured sections */
+.card-thumb--blank {
+    background-color: var(--line);
+}
+
 .card-body {
     display: flex;
     flex: 1;

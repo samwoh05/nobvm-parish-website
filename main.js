@@ -623,7 +623,7 @@ const LITURGY_MINISTRIES = [
   },
   {
     title: 'Extraordinary Ministers of Holy Communion',
-    image: 'image/church_altar.jpg',
+    image: '',   // no photo yet: the card shows a plain box
     description: 'EMHCs assist in the distribution of Holy Communion during Mass and may also bring the Eucharist to the homebound and hospitalised.',
     contact: CONTACT_SECRETARIAT
   },
@@ -658,7 +658,7 @@ const LITURGY_MINISTRIES = [
 const PRAYER_MINISTRIES = [
   {
     title: 'Intercessory Prayer Group',
-    image: 'image/church_1.jpg',
+    image: '',   // no photo yet: the card shows a plain box
     description: 'The Intercessory Prayer Group gathers to pray on behalf of the parish community, lifting up intentions and needs before God.',
     contact: CONTACT_SECRETARIAT
   },
@@ -691,7 +691,8 @@ const PASTORAL_MINISTRIES = [
   },
   {
     title: 'Ministry for the Sick',
-    image: 'image/anointing-of-the-sick-painting.jpg',   // same painting as the Sacraments page (original: image/Anoiting of the Sick.jpg)
+    // line drawing of a sick person being comforted, shown whole on a white landscape card (original: image/M4D6.jpeg)
+    image: 'image/ministry-for-the-sick-card.jpg',
     description: 'This ministry brings the presence of Christ to those who are ill, visiting the sick and homebound and offering prayer and comfort.',
     contact: CONTACT_PASTORAL
   },
@@ -737,8 +738,8 @@ const COMMUNITY_MINISTRIES = [
      contact: CONTACT_SECRETARIAT 
     },
   { title: 'Neocatechumenal Way', image: 'image/Neocatechumenal Way.jpeg', description: 'The Neocatechumenal Way is a post-baptismal catechetical journey that helps Catholics rediscover and live their baptismal faith more deeply.', contact: CONTACT_SECRETARIAT },
-  { title: 'Neighbourhood Christian Community (NCC)', image: 'image/church_1.jpg', description: 'NCCs are small faith communities that gather in homes and neighbourhoods, building relationships and supporting one another in daily Christian living.', contact: CONTACT_SECRETARIAT },
-  { title: 'Chinese & Teochew Group', image: 'image/church_altar.jpg', description: '华语及潮州堂区团体定期举办活动，凝聚华语堂区成员，在信仰与文化中共融。', contact: CONTACT_SECRETARIAT },
+  { title: 'Neighbourhood Christian Community (NCC)', image: '', description: 'NCCs are small faith communities that gather in homes and neighbourhoods, building relationships and supporting one another in daily Christian living.', contact: CONTACT_SECRETARIAT },
+  { title: 'Chinese & Teochew Group', image: '', description: '华语及潮州堂区团体定期举办活动，凝聚华语堂区成员，在信仰与文化中共融。', contact: CONTACT_SECRETARIAT },
   {
     title: "Young Adult's Community",
     image: "image/Young Adult's Community.jpg",
@@ -805,8 +806,13 @@ function buildCard(item) {
   const card = document.createElement('article');
   card.className = 'proj-card';
 
+  // a ministry without a photo (image: '') gets a plain box of the same size
+  const picture = item.image
+    ? `<img class="card-thumb" src="${item.image}" alt="${item.title}" loading="lazy">`
+    : '<div class="card-thumb card-thumb--blank"></div>';
+
   card.innerHTML = `
-    <div class="card-media"><img class="card-thumb" src="${item.image}" alt="${item.title}" loading="lazy"></div>
+    <div class="card-media">${picture}</div>
     <div class="card-body">
       <h3 class="card-title">${item.title}</h3>
       <p class="card-desc">${item.description}</p>

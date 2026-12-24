@@ -1,0 +1,13 @@
+# Files in this folder that are not part of the website, so Cloudflare doesn't publish them
+.git
+.gitignore
+.gitattributes
+.assetsignore
+.wrangler
+.vscode
+.claude
+.backup-original
+.DS_Store
+node_modules
+README
+wrangler.jsonc

@@ -1,0 +1,12 @@
+{
+	// How Cloudflare publishes this website to nativitybvm.sg. It does so by itself after every push to main.
+	"name": "nobvm-parish-website",
+	"compatibility_date": "2026-12-21",
+	"observability": { "enabled": true },
+	"assets": {
+		// the whole folder is the website, except for what .assetsignore lists
+		"directory": "./",
+		// an address that doesn't exist shows 404.html, as on GitHub Pages
+		"not_found_handling": "404-page"
+	}
+}

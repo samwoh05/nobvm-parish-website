@@ -396,6 +396,25 @@ document.addEventListener('DOMContentLoaded', () => {
 // ================================
 //   TODAY — highlight today's Mass and office hours
 // ================================
+// Singapore public holidays, when the office is closed (year-month-day). Add each new year's dates here:
+// the Ministry of Manpower announces them around the middle of the year before, on mom.gov.sg.
+// If a holiday falls on a Sunday, add the Monday after it too.
+const PUBLIC_HOLIDAYS = [
+  '2026-12-25',   // Christmas Day
+  '2027-01-01',   // New Year's Day
+  '2027-02-06',   // Chinese New Year
+  '2027-02-07',   // Chinese New Year
+  '2027-02-08',   // Chinese New Year (Monday off)
+  '2027-03-10',   // Hari Raya Puasa
+  '2027-03-26',   // Good Friday
+  '2027-05-01',   // Labour Day
+  '2027-05-17',   // Hari Raya Haji
+  '2027-05-20',   // Vesak Day
+  '2027-08-09',   // National Day
+  '2027-10-28',   // Deepavali
+  '2027-12-25',   // Christmas Day
+];
+
 document.addEventListener('DOMContentLoaded', () => {
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Singapore' });
   const isWeekday = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].includes(today);
@@ -406,9 +425,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (day === today || (isWeekday && day === 'Monday - Friday')) row.classList.add('is-today');
   });
 
-  // contact us: office hours
+  // contact us: office hours; on a public holiday the tag reads "Closed today" instead of "Today"
+  const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Singapore' });   // e.g. 2026-12-25
+  const isHoliday = PUBLIC_HOLIDAYS.includes(date);
   document.querySelectorAll('.officeHoursTable tr').forEach(row => {
-    if (row.cells[0].textContent.trim() === today) row.classList.add('is-today');
+    if (row.cells[0].textContent.trim() !== today) return;
+    row.classList.add('is-today');
+    row.classList.toggle('is-closed', isHoliday);
   });
 });
 

@@ -1900,6 +1900,40 @@ main {
     font-weight: 650;
 }
 
+/* public holidays (dates listed in main.js): today's hours don't apply */
+.officeHoursTable tr.is-closed td {
+    color: var(--ink);
+}
+
+.officeHoursTable tr.is-closed td:first-child {
+    white-space: nowrap;
+}
+
+.officeHoursTable:has(.is-closed) td:last-child {
+    text-wrap: balance;
+}
+
+.officeHoursTable tr.is-closed td:last-child {
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: line-through;
+}
+
+.officeHoursTable tr.is-closed td:first-child::after {
+    content: "Closed today";
+    display: block;
+    width: fit-content;
+    margin: .3rem 0 0;
+    background-color: var(--ink);
+}
+
+.directoryItem p.officeHoursNote {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+}
+
 /* priests */
 .priest-grid {
     display: grid;
@@ -3221,6 +3255,14 @@ html[lang="ta"] .officeHoursTable tr.is-today td:first-child::after {
     content: "இன்று";
     letter-spacing: 0;
     text-transform: none;
+}
+
+html[lang="zh-Hans"] .officeHoursTable tr.is-closed td:first-child::after {
+    content: "今天休息";
+}
+
+html[lang="ta"] .officeHoursTable tr.is-closed td:first-child::after {
+    content: "இன்று விடுமுறை";
 }
 
 /* Tamil words run long: give the desktop menu a little more room */

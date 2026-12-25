@@ -396,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ================================
 //   TODAY — highlight today's Mass and office hours
 // ================================
-// Singapore public holidays, when the office is closed (year-month-day). Add each new year's dates here:
+// Singapore public holidays (year-month-day): the office is closed, and no Mass is tagged "Today". Add each new year's dates here:
 // the Ministry of Manpower announces them around the middle of the year before, on mom.gov.sg.
 // If a holiday falls on a Sunday, add the Monday after it too.
 const PUBLIC_HOLIDAYS = [
@@ -419,15 +419,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Singapore' });
   const isWeekday = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].includes(today);
 
-  // home page: Mass timings
-  document.querySelectorAll('.mass-row').forEach(row => {
+  const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Singapore' });   // e.g. 2026-12-25
+  const isHoliday = PUBLIC_HOLIDAYS.includes(date);
+
+  // home page: Mass timings; no tag on a public holiday, when Mass times may differ
+  if (!isHoliday) document.querySelectorAll('.mass-row').forEach(row => {
     const day = row.querySelector('h4').textContent.trim();
     if (day === today || (isWeekday && day === 'Monday - Friday')) row.classList.add('is-today');
   });
 
   // contact us: office hours; on a public holiday the tag reads "Closed today" instead of "Today"
-  const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Singapore' });   // e.g. 2026-12-25
-  const isHoliday = PUBLIC_HOLIDAYS.includes(date);
   document.querySelectorAll('.officeHoursTable tr').forEach(row => {
     if (row.cells[0].textContent.trim() !== today) return;
     row.classList.add('is-today');

@@ -1628,6 +1628,41 @@ main {
     white-space: nowrap;
 }
 
+/* public holidays: no language label, so the time may use that column too */
+.mass-note {
+    margin-top: .75rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+}
+
+.mass-row--holiday {
+    --lang-width: 5.25rem;   /* as wide as "English" in the rows above, so the times line up */
+    grid-template-columns: minmax(8.5rem, 1fr) 1.7fr var(--lang-width);
+}
+
+html[lang="zh-Hans"] .mass-row--holiday {
+    --lang-width: 3.9rem;
+}
+
+html[lang="ta"] .mass-row--holiday {
+    --lang-width: 7.75rem;
+}
+
+/* Tamil day names can run to two lines */
+html[lang="ta"] .mass-row h4 {
+    line-height: 1.35;
+}
+
+.mass-row--holiday .mass-time {
+    grid-column: 2 / -1;
+}
+
+.mass-time--text {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
 /* today's Mass, marked by main.js */
 .mass-row.is-today {
     position: relative;
@@ -1687,7 +1722,12 @@ main {
         grid-row: 1;
     }
 
-    .mass-time {
+    .mass-row--holiday {
+        grid-template-columns: 1fr;
+    }
+
+    .mass-time,
+    .mass-row--holiday .mass-time {
         grid-column: 1 / -1;
         grid-row: 2;
     }

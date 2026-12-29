@@ -65,11 +65,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..700&family=Oswald:wght@500..700&display=swap" rel="stylesheet">
 
     <!-- link to external css file under css folder -->
-    <link href="css/style.css?v=20261226-1" type="text/css" rel="stylesheet">
+    <link href="css/style.css?v=20261229-1" type="text/css" rel="stylesheet">
 
     <!-- link to external js file -->
-    <script src="i18n.js?v=20261226-1" defer></script>
-    <script src="main.js?v=20261225-2" defer></script>
+    <script src="i18n.js?v=20261229-1" defer></script>
+    <script src="main.js?v=20261229-1" defer></script>
     <!-- <link rel="manifest" href="manifest.json"> -->
 
     <meta name="theme-color" content="#FAF8F4">
@@ -194,6 +194,12 @@
                         <!-- public holidays -->
                         <h3 class="mass-group">PUBLIC HOLIDAYS</h3>
                         <p class="mass-note">Mass times may differ on public holidays</p>
+                        <!-- a single date: data-until is its last day on the page (main.js takes the row away after that) -->
+                        <div class="mass-row" data-until="2027-01-01">
+                            <h4>1 January 2027</h4>
+                            <p class="mass-time">8:00&nbsp;AM, 6:00&nbsp;PM</p>
+                            <p class="mass-lang">English</p>
+                        </div>
                         <div class="mass-row mass-row--holiday">
                             <h4>Falls on a weekday</h4>
                             <p class="mass-time">8:00&nbsp;AM</p>
@@ -224,8 +230,8 @@
                         <h2 class="section-title">Confession</h2>
                         <p class="lead">The Sacrament of Penance &amp; Reconciliation</p>
                         <div class="info-card">
-                            <p class="info-card-label">Every Friday</p>
-                            <p class="info-card-time">7:30&nbsp;PM - 8:30&nbsp;PM</p>
+                            <p class="info-card-label">Every Friday except the 1st Friday of the month</p>
+                            <p class="info-card-time">Immediately after 6:00&nbsp;PM Mass</p>
                             <p class="info-card-place">Main Church</p>
                         </div>
                         <p class="verse">"If we confess our sins, he is faithful and just and will forgive us our sins and
@@ -251,15 +257,28 @@
                     <ul class="holy-list">
                         <li>
                             <img src="image/calender_icon.png" alt="" width="75" height="75">
-                            <p>Every 1st Friday of each month</p>
+                            <p>Every Friday except the 1st Friday of the month</p>
                         </li>
                         <li>
                             <img src="image/clock_icon.png" alt="" width="75" height="75">
-                            <p>7:30&nbsp;PM to 8:30&nbsp;PM</p>
+                            <p>Immediately after 6:00&nbsp;PM Mass <small>With Confession</small></p>
                         </li>
                         <li>
                             <img src="image/church_icon.png" alt="" width="75" height="75">
                             <p>Main Church</p>
+                        </li>
+                    </ul>
+
+                    <!-- 1st Fridays: the devotion takes the place of Holy Hour -->
+                    <h3 class="holy-sub">Devotion to the Sacred Heart of Jesus</h3>
+                    <ul class="holy-list">
+                        <li>
+                            <img src="image/calender_icon.png" alt="" width="75" height="75">
+                            <p>Every 1st Friday of each month</p>
+                        </li>
+                        <li>
+                            <img src="image/clock_icon.png" alt="" width="75" height="75">
+                            <p>Immediately after 6:00&nbsp;PM Mass <small>No Confession</small></p>
                         </li>
                     </ul>
                 </div>

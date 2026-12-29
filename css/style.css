@@ -1845,6 +1845,35 @@ html[lang="ta"] .mass-row h4 {
     font-weight: 500;
 }
 
+.holy-list small {
+    display: block;
+    color: var(--on-dark-muted);
+    font-size: 1.0625rem;
+    font-weight: 400;
+}
+
+/* the 1st Friday devotion, under Holy Hour */
+.holy-sub {
+    margin-top: 2.5rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid rgba(247, 244, 238, .22);
+    color: var(--on-dark);
+    font-size: var(--fs-h3);
+    text-wrap: balance;
+}
+
+.holy-sub+.holy-list {
+    margin-top: 1.5rem;
+}
+
+html[lang="ta"] .holy-sub {
+    line-height: 1.35;
+}
+
+.info-card-label {
+    text-wrap: balance;
+}
+
 .holy-list img {
     flex-shrink: 0;
     width: 3.25rem;

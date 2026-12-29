@@ -422,6 +422,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Singapore' });   // e.g. 2026-12-25
   const isHoliday = PUBLIC_HOLIDAYS.includes(date);
 
+  // rows for a single date (data-until="2027-01-01") leave the page once that day is over
+  document.querySelectorAll('[data-until]').forEach(el => { if (date > el.dataset.until) el.remove(); });
+
   // home page: Mass timings; no tag on a public holiday, when Mass times may differ
   if (!isHoliday) document.querySelectorAll('.mass-row').forEach(row => {
     const day = row.querySelector('h4').textContent.trim();
